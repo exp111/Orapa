@@ -1,24 +1,28 @@
-<table class="table">
-  <tbody>
-    @for (_ of y; track "y" + $index) {
-      @let yIndex = $index;
-      <tr>
-        @for (_ of x; track "x" + $index) {
-          @let xIndex = $index;
-          <th>
-            @if (yIndex == 0) {
-              {{ xIndex + 1 }}
-            } @else if (yIndex == height - 1) {
-              {{ letters.at(height + xIndex) }}
-            }
-            @if (xIndex == 0) {
-              {{ letters.at(yIndex) }}
-            } @else if (xIndex == width - 1) {
-              {{ yIndex + width + 1 }}
-            }
-          </th>
-        }
-      </tr>
+<div class="board">
+  <!-- Row 1: top labels -->
+  <div class="empty"></div>
+  @for (n of topNumbers; track n) {
+    <div class="top-label">{{ n }}</div>
+  }
+  <div class="empty"></div>
+
+  <!-- Grid rows A..H -->
+  @for (row of leftLetters; track row; let r = $index) {
+    <!-- left label -->
+    <div class="left-label">{{ row }}</div>
+    <!-- 10 grid cells -->
+    @for (col of topNumbers; track col) {
+      <div class="cell"></div>
     }
-  </tbody>
-</table>
+    <!-- right label -->
+    <div class="right-label">{{ rightNumbers[r] }}</div>
+  }
+
+  <!-- Bottom row I..R -->
+  <div class="empty"></div>
+  @for (b of bottomLetters; track b) {
+    <div class="bottom-label">{{ b }}</div>
+  }
+  <div class="empty"></div>
+
+</div>

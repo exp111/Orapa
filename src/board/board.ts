@@ -7,10 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './board.scss',
 })
 export class Board {
-  width = 10;
-  height = 8;
-
-  letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-  x = new Array(this.width);
-  y = new Array(this.height);
+  topNumbers = ['A','B','C','D','E','F','G','H'].reverse();
+  leftLetters = ['I','J','K','L','M','N','O','P','Q','R'];
+  rightNumbers = [1,2,3,4,5,6,7,8,9,10];
+  bottomLetters = [11,12,13,14,15,16,17,18].reverse();
 }
